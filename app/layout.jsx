@@ -15,7 +15,16 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="zh-CN">
+    <html lang="zh-CN" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `
+          try {
+            if (localStorage.getItem("nangoo-theme") === "light") {
+              document.documentElement.dataset.theme = "light";
+            }
+          } catch {}
+        ` }} />
+      </head>
       <body>
         <LanguageProvider><div className="app-shell">
           <Starfield />

@@ -13,16 +13,15 @@ export default function Nav() {
   const pathname = usePathname();
   const { language, chooseLanguage } = useLanguage();
   const english = language === "en";
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(true);
   useEffect(() => {
-    try { setDark(localStorage.getItem("nangoo-theme") === "dark"); } catch {}
+    setDark(document.documentElement.dataset.theme === "dark");
   }, []);
-  useEffect(() => {
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
-  }, [dark]);
   function toggleTheme() {
-    setDark(!dark);
-    try { localStorage.setItem("nangoo-theme", dark ? "light" : "dark"); } catch {}
+    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = nextTheme;
+    setDark(nextTheme === "dark");
+    try { localStorage.setItem("nangoo-theme", nextTheme); } catch {}
   }
   return (
     <header className="mast"><div className="wrap nav-inner">
@@ -31,11 +30,11 @@ export default function Nav() {
         {items.map(([href, zh, en]) => <Link key={href} className="nav-link" href={href} aria-current={pathname === href ? "page" : undefined}>{english ? en : zh}</Link>)}
       </nav>
       <div className="nav-tools">
+        <button className="theme-switch" aria-label={english ? "Dark mode" : "深色模式"} aria-pressed={dark} onClick={toggleTheme}><Icon name={dark ? "sun" : "moon"}/></button>
         <div className="language-switch" role="group" aria-label={english ? "Language" : "语言"}>
           <button lang="zh-CN" aria-pressed={!english} onClick={() => chooseLanguage("zh")}>中文</button>
           <button lang="en" aria-pressed={english} onClick={() => chooseLanguage("en")}>EN</button>
         </div>
-        <button className="theme-switch" aria-label={english ? "Dark mode" : "深色模式"} aria-pressed={dark} onClick={toggleTheme}><Icon name={dark ? "sun" : "moon"}/></button>
       </div>
     </div></header>
   );
