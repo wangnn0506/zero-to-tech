@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340"><rect width="600" height="340" fill="#d6e7e1"/>
+<defs><pattern id="city" width="85" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><rect width="85" height="70" fill="#d6e7e1"/><path d="M0 0H85V70H0Z" fill="none" stroke="#f9fcf9" stroke-width="8"/><path d="M0 28h85M56 28v42" stroke="#f9fcf9" stroke-width="3"/></pattern></defs>
+<rect width="600" height="340" fill="url(#city)"/><path d="M-60 215Q77 301 184 197t223-31 241-71" fill="none" stroke="#abc9de" stroke-width="38"/>
+<path d="M88 232 165 208 193 152 323 111 378 150 475 121" fill="none" stroke="#1d548f" stroke-width="4" stroke-dasharray="7 5"/><g fill="white" stroke="#1d548f" stroke-width="3"><circle cx="88" cy="232" r="8"/><circle cx="475" cy="121" r="8"/></g><g transform="translate(323 107)"><path d="M0 0Q-26-31-26-43a26 26 0 0 1 52 0Q26-31 0 0" fill="#154985"/><circle cy="-42" r="9" fill="white"/></g></svg>

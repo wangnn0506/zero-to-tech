@@ -1,39 +1,42 @@
 "use client";
 
-// 顶部这一条（品牌 + 导航）——和 4.4 长得一模一样，只是"跳页面"换了写法：
-// 4.4 我们手搓 useRoute()，靠 onClick 调 navigate()、自己监听 popstate；
-// Next.js 替我们写好了那一摊，这里只用：
-//   - <Link href="/..."> 表示"点这里跳到那一页"
-//   - usePathname() 告诉我们"现在地址栏长什么样"（用来高亮当前页）
-// 因为用到了 usePathname、要在浏览器里跑，所以顶上标了 "use client"。
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { profile } from "../data/site";
+import { useLanguage } from "./Language";
+import Icon from "./Icon";
+
+const items = [["/", "首页", "Home"], ["/projects", "项目", "Projects"], ["/about", "关于", "About"]];
 
 export default function Nav() {
   const pathname = usePathname();
-  const items = [
-    { href: "/",         label: "个人主页" },
-    { href: "/text-lab", label: "文字实验室" },
-  ];
-
+  const { language, chooseLanguage } = useLanguage();
+  const english = language === "en";
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    try { setDark(localStorage.getItem("nangoo-theme") === "dark"); } catch {}
+  }, []);
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  }, [dark]);
+  function toggleTheme() {
+    setDark(!dark);
+    try { localStorage.setItem("nangoo-theme", dark ? "light" : "dark"); } catch {}
+  }
   return (
-    <div className="hero-topline">
-      <p className="brand-eyebrow">zero to tech</p>
-      <nav className="inline-links hero-nav">
-        {items.map((it) => {
-          const active =
-            it.href === "/" ? pathname === "/" : pathname.startsWith(it.href);
-          return (
-            <Link
-              key={it.href}
-              href={it.href}
-              className={"nav-link" + (active ? " active" : "")}
-            >
-              {it.label}
-            </Link>
-          );
-        })}
+    <header className="mast"><div className="wrap nav-inner">
+      <Link className="brand" href="/"><img src="/portfolio/avatar.jpg" alt="" width="32" height="32"/>{profile.site}</Link>
+      <nav aria-label={english ? "Main navigation" : "主导航"}>
+        {items.map(([href, zh, en]) => <Link key={href} className="nav-link" href={href} aria-current={pathname === href ? "page" : undefined}>{english ? en : zh}</Link>)}
       </nav>
-    </div>
+      <div className="nav-tools">
+        <div className="language-switch" role="group" aria-label={english ? "Language" : "语言"}>
+          <button lang="zh-CN" aria-pressed={!english} onClick={() => chooseLanguage("zh")}>中文</button>
+          <button lang="en" aria-pressed={english} onClick={() => chooseLanguage("en")}>EN</button>
+        </div>
+        <button className="theme-switch" aria-label={english ? "Dark mode" : "深色模式"} aria-pressed={dark} onClick={toggleTheme}><Icon name={dark ? "sun" : "moon"}/></button>
+      </div>
+    </div></header>
   );
 }
