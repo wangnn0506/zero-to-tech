@@ -2,6 +2,7 @@ import Link from "next/link";
 import { profile } from "../data/site.js";
 import { LanguageProvider, Text } from "../components/Language";
 import Nav from "../components/Nav.jsx";
+import HomeFiling from "../components/HomeFiling.jsx";
 import Starfield from "../components/Starfield.jsx";
 import "../css/reset.css";
 
@@ -27,6 +28,7 @@ export default function RootLayout({ children }) {
             <div className="footer-inner">
               <div><small>© {new Date().getFullYear()} {profile.site}</small></div>
               <div className="inline-links"><a href={profile.github}>GitHub ↗</a><Link href="/about"><Text zh="关于" en="About"/></Link></div>
+              <HomeFiling />
             </div>
           </footer>
         </div></LanguageProvider>
