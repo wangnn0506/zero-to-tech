@@ -7,7 +7,43 @@ export const profile = {
 
 export const projects = [
   {
+    slug: "dayfolio",
+    name: "日笺 · Dayfolio",
+    category: "AI 手账",
+    source: "https://github.com/wangnn0506/dayfolio",
+    repoInfo: { language: "Python", pushedAt: "2026-12-13", stars: 0 },
+    preview: "/portfolio/dayfolio-preview.png",
+    summary: "一款本地优先的 AI 手账。在同一个输入框里安排待办、记下随笔，或按关键词找回某天的原文。",
+    intro: "一款本地优先的 AI 手账。在同一个输入框里说「帮我排一下明天的工作」「记下刚才的想法」或「上周哪天提过面试」，日笺会识别意图，帮你安排待办、保存随笔或找回原文。",
+    role: "把意图识别、待办确认、本地检索和周报串进同一个输入框，并为网页版接入 macOS 桌面窗口。",
+    features: [
+      ["计划先建议，确认再保存", "日笺根据可用时间安排任务，标出需要推迟的事项。确认后才写入 Todo，重新生成回复也不会重复添加。"],
+      ["随笔保留原话，回顾可以溯源", "支持中文关键词搜索。每周总结结合已完成的待办和随笔，点击日期即可回到对应记录。"],
+      ["个人记录留在本机", "任务、随笔和聊天分别存入本机的 SQLite 数据库。需要最新资料时，Tavily 用提取的关键词检索公开网页，回答附上来源。启用 DeepSeek 时，模型会接收处理请求所需的上下文。"],
+      ["为日常使用设计", "磨砂侧栏随自选背景取色，番茄钟刷新后继续计时。桌面伙伴有 26 个动作，可以拖动、缩放，打字时会切换成看书姿势。"],
+    ],
+    stack: ["Python", "FastAPI", "SQLite", "原生 HTML / CSS / JavaScript", "DeepSeek API", "Tavily", "SSE 流式响应", "Swift / WKWebView"],
+    scope: "支持浏览器和 macOS 桌面窗口。手动待办、随笔、检索和番茄钟可在本地使用。",
+    en: {
+      name: "Dayfolio",
+      category: "AI journal",
+      summary: "A local-first AI journal. Use one input to plan tasks, jot down a thought or find the original entry by keyword.",
+      intro: "A local-first AI journal with one place to ask “Can you plan tomorrow’s work?”, save a passing thought or find the day you mentioned an interview. Dayfolio turns each request into a plan, a journal entry or a link back to your own words.",
+      role: "I connected intent recognition, plan confirmation, local search and weekly reviews in one input, and brought the web app into a native macOS window.",
+      features: [
+        ["Review the plan before saving", "Dayfolio fits tasks into the time available and flags what needs to move. Confirming writes the tasks to Todo. Regenerating a reply keeps a single copy."],
+        ["Return to the original entry", "Notes retain your wording and support Chinese keyword search. Weekly reviews draw on completed tasks and notes. Select a date to open the underlying record."],
+        ["Store personal records locally", "Tasks, notes and chats are stored in SQLite on your device. Tavily searches the public web with extracted keywords and returns sources. When enabled, DeepSeek receives the context needed for the request."],
+        ["Pick up where you left off", "The frosted sidebar takes its colors from your background. The focus timer survives a refresh. A draggable, resizable desktop companion has 26 actions and reads a book while you type."],
+      ],
+      stack: ["Python", "FastAPI", "SQLite", "Vanilla HTML / CSS / JavaScript", "DeepSeek API", "Tavily", "SSE streaming", "Swift / WKWebView"],
+      scope: "Available in a browser and a macOS desktop window. Manual tasks, notes, search and the focus timer work locally.",
+    },
+  },
+  {
     slug: "cuotitong",
+    source: "https://github.com/wangnn0506/math-analysis-system",
+    repoInfo: { language: "Python", pushedAt: "2026-11-25", stars: 0 },
     en: {
       name: "Cuotitong",
       category: "Teaching workspace",
@@ -34,6 +70,8 @@ export const projects = [
   },
   {
     slug: "tutor-map",
+    demo: "https://nangoo.cn/demo1/",
+    repoInfo: { language: "TypeScript", pushedAt: "2026-11-20", stars: 0 },
     en: {
       name: "Tutor Map",
       category: "Hangzhou tutoring map",

@@ -27,7 +27,7 @@ export default function Nav() {
     <header className="mast"><div className="wrap nav-inner">
       <Link className="brand" href="/"><img src="/portfolio/avatar.jpg" alt="" width="32" height="32"/>{profile.site}</Link>
       <nav aria-label={english ? "Main navigation" : "主导航"}>
-        {items.map(([href, zh, en]) => <Link key={href} className="nav-link" href={href} aria-current={pathname === href ? "page" : undefined}>{english ? en : zh}</Link>)}
+        {items.map(([href, zh, en]) => <Link key={href} className="nav-link" href={href} aria-current={pathname === href ? "page" : href === "/projects" && pathname.startsWith("/projects/") ? "location" : undefined}>{english ? en : zh}</Link>)}
       </nav>
       <div className="nav-tools">
         <button className="theme-switch" aria-label={english ? "Dark mode" : "深色模式"} aria-pressed={dark} onClick={toggleTheme}><Icon name={dark ? "sun" : "moon"}/></button>

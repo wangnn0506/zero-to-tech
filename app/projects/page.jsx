@@ -5,5 +5,5 @@ import { projects } from "../../data/site.js";
 export const metadata = { title: "项目" };
 
 export default function ProjectsPage() {
-  return <section className="wrap section"><header className="page-title"><p className="overline"><Text zh="在做的事" en="What I’m building"/></p><h1><Text zh="项目" en="Projects"/></h1><p><Text zh="从教师备课，到在杭州找家教。" en="Tools for planning maths lessons and finding tutoring work in Hangzhou."/></p></header><ProjectCards projects={projects} /></section>;
+  return <section className="wrap section"><header className="page-title"><h1><Text zh="项目" en="Projects"/></h1><p><Text zh="从安排一天的工作，到整理一份试卷、找到一份家教。" en="Tools for planning a day, preparing a maths lesson and finding tutoring work in Hangzhou."/></p></header><ProjectCards projects={projects} /></section>;
 }

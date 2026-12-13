@@ -1,6 +1,6 @@
 # nangoo
 
-个人技术作品集，展示错题通和 Tutor Map 的项目实践。网站使用 Next.js App Router，项目资料位于 `data/site.js`。
+个人技术作品集，展示日笺、错题通和 Tutor Map 的项目实践。网站使用 Next.js App Router，项目资料位于 `data/site.js`。
 
 ## 本地开发
 
