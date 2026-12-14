@@ -10,7 +10,7 @@ import "../css/portfolio.css";
 
 export const metadata = {
   title: { default: "Nangoo · 个人技术作品集", template: "%s · Nangoo" },
-  description: "Nangoo 的个人技术作品集，收录 AI 手账日笺、教学工作台错题通和杭州家教地图 Tutor Map。",
+  description: "Nangoo 的个人技术作品集，收录 AI 手账日笺、高中数学工作台 iMath 和杭州家教地图 Tutor Map。",
 };
 
 export default function RootLayout({ children }) {

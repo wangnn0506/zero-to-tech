@@ -62,8 +62,8 @@ export default function ProjectDetail({ project }) {
       </aside>
     </div>
     {project.preview && <figure className="project-preview">
-      <figcaption>{english ? "Dayfolio desktop window" : "日笺桌面窗口"}</figcaption>
-      <img src={project.preview} width="1240" height="880" loading="lazy" alt={english ? "Dayfolio with its calendar, task list, focus timer and chat input" : "日笺的日历、待办列表、番茄钟和聊天输入框"}/>
+      <figcaption>{copy.previewCaption}</figcaption>
+      <img src={project.preview.src} width={project.preview.width} height={project.preview.height} loading="lazy" alt={copy.previewAlt}/>
     </figure>}
   </article>;
 }
